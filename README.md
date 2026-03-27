@@ -43,7 +43,22 @@ All review state lives in an append-only `.review/` directory — each phase wri
 
 Default spotters cover: mathematical errors, undefined symbols, logical gaps, overclaiming, methodology errors, identification strategy, internal contradictions, and threats to validity.
 
-To customize, edit the markdown files in `.review/issue_spotters/` before running `/broad-sweep`. Add your own `.md` files there to check for domain-specific issues.
+Add your own from the CLI:
+
+```bash
+roboree add-spotter "p-hacking" "Look for signs of p-hacking or data dredging"
+roboree add-spotter "selection bias"    # creates a template to fill in
+roboree list-spotters                   # see what's active
+roboree remove-spotter p_hacking        # remove one
+```
+
+Or from inside a roboree session:
+
+```
+/add-spotter check for missing confidence intervals
+```
+
+You can also edit the markdown files in `.review/issue_spotters/` directly.
 
 ## Requirements
 
