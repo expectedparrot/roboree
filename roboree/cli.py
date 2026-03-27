@@ -45,15 +45,35 @@ def install_skills_and_agents(project_dir: Path):
         shutil.copytree(src_spotters, dst_spotters, dirs_exist_ok=True)
 
 
-def check_dotenv(project_dir: Path):
-    """Warn if no .env file exists in the project directory."""
+def has_ep_api_key(project_dir: Path) -> bool:
+    """Check if EXPECTED_PARROT_API_KEY is available (env var or .env file)."""
+    if os.environ.get("EXPECTED_PARROT_API_KEY"):
+        return True
     env_file = project_dir / ".env"
-    if not env_file.exists():
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            line = line.strip()
+            if line.startswith("EXPECTED_PARROT_API_KEY") and "=" in line:
+                value = line.split("=", 1)[1].strip().strip("'\"")
+                if value:
+                    return True
+    return False
+
+
+def ensure_login(project_dir: Path):
+    """If no EP API key is found, run edsl auth login."""
+    if has_ep_api_key(project_dir):
+        return
+    print("No Expected Parrot API key found. Starting login...\n", file=sys.stderr)
+    edsl_bin = shutil.which("edsl")
+    if edsl_bin is None:
         print(
-            "Warning: No .env file found. edsl scripts need EXPECTED_PARROT_API_KEY.\n"
-            "Create a .env file with your key, or run: edsl login",
+            "Error: edsl not found. Install with: pip install edsl",
             file=sys.stderr,
         )
+        sys.exit(1)
+    import subprocess
+    subprocess.run([edsl_bin, "auth", "login"], check=False)
 
 
 def main():
@@ -68,8 +88,8 @@ def main():
 
     project_dir = Path.cwd()
 
-    # Check for .env before proceeding
-    check_dotenv(project_dir)
+    # Ensure the user is logged in to Expected Parrot
+    ensure_login(project_dir)
 
     # Install skills and agents into the project's .claude/
     install_skills_and_agents(project_dir)
