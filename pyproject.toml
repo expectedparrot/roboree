@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roboree"
+version = "0.1.0"
+description = "Git-native paper review powered by Claude Code and edsl"
+requires-python = ">=3.10"
+dependencies = [
+    "edsl",
+    "pyyaml",
+]
+
+[project.scripts]
+roboree = "roboree.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["roboree*"]
+
+[tool.setuptools.package-data]
+roboree = [
+    "skills/**/*.md",
+    "agents/*.md",
+    "scripts/*.py",
+    "issue_spotters/*.md",
+]
