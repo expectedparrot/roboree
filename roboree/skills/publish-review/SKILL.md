@@ -10,7 +10,7 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 
 Run from the repo root. Requires the completed review tree in `.review/`.
 
-## Step 1: Generate REVIEW.md
+## Step 1: Generate REVIEW.md and REVIEW.html
 
 Look for the roboree scripts path in the system prompt (it will say "roboree scripts are at: <path>"). Use that path:
 
@@ -21,12 +21,21 @@ python <r2-scripts-path>/build_report.py \
   --output REVIEW.md
 ```
 
-The script walks the append-only tree:
-- Finds all confirmed, canonical issues (via `dedup.json`)
-- Reads `issue.json` + `investigation.json` + `votes.json` + `response.json` for each
-- Generates a structured report grouped by severity
+Then generate the styled HTML report:
 
-Or generate manually by walking the tree yourself.
+```bash
+python <r2-scripts-path>/build_html_report.py \
+  --review-dir .review/ \
+  --config .review/config.json \
+  --output REVIEW.html
+```
+
+Both scripts walk the append-only tree:
+- Find all confirmed, canonical issues (via `dedup.json`)
+- Read `issue.json` + `investigation.json` + `votes.json` + `response.json` for each
+- Generate a structured report grouped by severity
+
+The HTML version is self-contained (no external dependencies) with collapsible issue cards, severity badges, agreement bars, and model vote details. It prints well too.
 
 ## Step 2: Create GitHub Issues (unless --no-github-issues)
 

@@ -7,7 +7,7 @@ Automated paper review powered by [Claude Code](https://docs.anthropic.com/en/do
 ## Quick start
 
 ```bash
-pip install roboree
+pip install git+https://github.com/expectedparrot/roboree.git
 cd my-paper-repo/
 roboree
 ```
@@ -31,7 +31,7 @@ to kick off the full pipeline, or run individual phases:
 | 3 | `/deduplicate` | Cluster duplicate findings |
 | 4 | `/vote-severity` | Multi-model severity voting |
 | 5 | `/draft-responses` | Draft author responses |
-| 6 | `/publish-review` | Generate final REVIEW.md |
+| 6 | `/publish-review` | Generate final REVIEW.md and REVIEW.html |
 
 ## How it works
 

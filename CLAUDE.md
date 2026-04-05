@@ -65,6 +65,7 @@ The `.review/` directory is the state of the review. Each phase writes new files
   dedup.json                            # Phase 3: cluster mapping (overlay)
   severity.json                         # Phase 4: summary table
   report.md                             # Phase 6: final REVIEW.md
+  REVIEW.html                           # Phase 6: styled HTML report
 ```
 
 ### State reconstruction via file presence
@@ -96,7 +97,7 @@ Users can add, remove, or edit spotters in `.review/issue_spotters/` before runn
 | 3. Deduplication | `/deduplicate` | `dedup.json` |
 | 4. Severity voting | `/vote-severity` | `votes.json` per issue + `severity.json` |
 | 5. Draft responses | `/draft-responses` | `response.json` per issue |
-| 6. Publish | `/publish-review` | `report.md` (REVIEW.md) |
+| 6. Publish | `/publish-review` | `report.md` (REVIEW.md), `REVIEW.html` |
 
 ## Adding/modifying skills
 
@@ -118,3 +119,4 @@ Scripts in `roboree/scripts/` are invoked by skills and use edsl for parallel LL
 - `broad_sweep.py` — Run chunks x spotters cross-product, write `issue.json`/`no_issue.json`
 - `vote_severity.py` — Multi-model severity voting, write `votes.json` per issue + `severity.json`
 - `build_report.py` — Walk the tree and generate REVIEW.md
+- `build_html_report.py` — Walk the tree and generate a styled, self-contained REVIEW.html
